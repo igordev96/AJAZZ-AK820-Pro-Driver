@@ -877,3 +877,15 @@ does not bring it back. Steady beats, not a beat at send time, keep the link usa
 
 Not tested: how long the receiver tolerates silence, and whether a throttled background tab, where
 the timer runs slowly, can still miss.
+
+---
+
+## Accepted, not yet run — 0x880D (30 Nov 2026)
+
+Issue #8 reports a newer AK820 Pro revision at `0C45:880D` (`REV_0120`). The page accepts the id,
+so the chooser lists it, and the connection log warns that the revision is untested. No `0x880D`
+board has been tested here, so nothing in this file says the bytes work on it.
+
+The first run belongs here as Test 31: the collection dump from `tools/hidcaps.cs`, the read-only
+diagnostics, one remapped key confirmed by the person typing on the board, the light, the clock and
+one still picture.

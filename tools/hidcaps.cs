@@ -45,7 +45,7 @@ class HidCaps
             if (!SetupDiGetDeviceInterfaceDetail(set, ref did, ref detail, 2048, out needed, IntPtr.Zero)) continue;
             string path = detail.DevicePath ?? "";
             string low = path.ToLowerInvariant();
-            if (!(low.Contains("vid_0c45") && (low.Contains("pid_8009") || low.Contains("pid_800a") || low.Contains("pid_fdfd")))) continue;
+            if (!(low.Contains("vid_0c45") && (low.Contains("pid_8009") || low.Contains("pid_800a") || low.Contains("pid_880d") || low.Contains("pid_fdfd")))) continue;
 
             IntPtr h = CreateFile(path, 0, 3, IntPtr.Zero, OPEN_EXISTING, 0, IntPtr.Zero);
             if (h == (IntPtr)(-1)) { Console.WriteLine("OPENFAIL " + Marshal.GetLastWin32Error() + " " + path); continue; }

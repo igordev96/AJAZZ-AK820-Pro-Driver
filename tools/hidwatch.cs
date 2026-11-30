@@ -93,7 +93,8 @@ class HidWatch
             string path = detail.DevicePath ?? "";
             string low = path.ToLowerInvariant();
             if (!(low.Contains("vid_0c45") &&
-                  (low.Contains("pid_8009") || low.Contains("pid_800a") || low.Contains("pid_fdfd"))))
+                  (low.Contains("pid_8009") || low.Contains("pid_800a") || low.Contains("pid_880d") ||
+                   low.Contains("pid_fdfd"))))
                 continue;
 
             IntPtr h = CreateFile(path, GENERIC_READ | GENERIC_WRITE,

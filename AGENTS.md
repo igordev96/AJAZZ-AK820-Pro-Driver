@@ -143,6 +143,11 @@ A new command needs three things before it ships: a packet test, a fake-transpor
 the sequence, and a dated hardware test. The mailbox is not evidence; the user looking at the
 keyboard is.
 
+A new product id only widens the filter. It does not prove the board works, so add it to
+`PRODUCT_IDS`, list it in `UNTESTED_PRODUCT_IDS`, and call it accepted and untested in the docs
+until a dated run on that board exists. The connection log carries the warning; the chooser only
+shows the name.
+
 ## Captures
 
 Start the hook before the vendor app writes, change one setting per run, and save the log as
@@ -231,8 +236,9 @@ Hardware evidence lives in `docs/02-hardware-tests.md`. Tests 9 to 30 cover the 
 screen clock and animation channel, the light with its 20 effects, per-key colours on both links,
 the device settings, and the 2.4 GHz receiver with its records, key patches, quiet window and
 power-cycle behaviour. A release that changes a byte needs its own dated test; one that changes only
-the interface does not. The newest tag is whatever `git tag --sort=-v:refname` prints first, so read
-it instead of pinning it here.
+the interface does not. Only `0C45:8009` has been on a board. `800A` and `880D` are accepted ids, not
+tested models. The newest tag is whatever `git tag --sort=-v:refname` prints first, so read it
+instead of pinning it here.
 
 The v1 `serve.js`, `start.cmd` and its JavaScript harnesses are gone; their last copy is in the
 `v1.0.1` tag. `tools/` now holds two C# HID helpers, `hidcaps.cs` and `hidwatch.cs`. The npm scripts

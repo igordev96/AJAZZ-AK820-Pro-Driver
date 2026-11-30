@@ -113,6 +113,10 @@ WebHID won because it is the only option with zero install and a stable API for 
     open. The log moved from the footer into the same modal drawer as Advanced, which is readable
     when a connection fails; the footer keeps GitHub and the build number. No bytes changed, so
     there is no new hardware test.
+22. **A newer revision (0x880D)** - issue #8 reported an AK820 Pro at `0C45:880D` that the chooser
+    did not list. The page accepts the id now, the two C# helpers match it, and the connect log says
+    the revision is untested. No `0x880D` board has been run here, so the docs call it accepted, not
+    supported, until a dated run lands in `docs/02-hardware-tests.md`.
 
 ## 4. Lessons that cost time
 

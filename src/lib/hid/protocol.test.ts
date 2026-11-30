@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { CHUNK_COUNT, COMMANDS, PRODUCT_IDS, REPORT_SIZE, padFrame } from './protocol';
+import {
+  CHUNK_COUNT,
+  COMMANDS,
+  PRODUCT_IDS,
+  REPORT_SIZE,
+  UNTESTED_PRODUCT_IDS,
+  isUntestedProduct,
+  padFrame,
+} from './protocol';
 
 describe('protocol constants', () => {
   it('uses 64-byte reports and nine chunks', () => {
@@ -8,7 +16,15 @@ describe('protocol constants', () => {
   });
 
   it('keeps the supported device ids', () => {
-    expect(PRODUCT_IDS).toEqual([0x8009, 0x800a, 0xfdfd]);
+    expect(PRODUCT_IDS).toEqual([0x8009, 0x800a, 0x880d, 0xfdfd]);
+  });
+
+  it('only marks accepted ids as untested', () => {
+    for (const id of UNTESTED_PRODUCT_IDS) {
+      expect(PRODUCT_IDS).toContain(id);
+    }
+    expect(isUntestedProduct(0x880d)).toBe(true);
+    expect(isUntestedProduct(0x8009)).toBe(false);
   });
 
   it('keeps the command bytes', () => {

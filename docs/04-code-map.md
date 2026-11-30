@@ -105,7 +105,8 @@ connection banner uses the neutral tone rather than the error one.
 | Constant | Value | Meaning |
 |---|---|---|
 | `VENDOR_ID` | `0x0C45` | AJAZZ vendor id |
-| `PRODUCT_IDS` | `0x8009`, `0x800A`, `0xFDFD` | accepted product ids |
+| `PRODUCT_IDS` | `0x8009`, `0x800A`, `0x880D`, `0xFDFD` | accepted product ids |
+| `UNTESTED_PRODUCT_IDS` | `0x880D` | accepted ids with no dated run here |
 | `CONFIG_USAGE_PAGE` / `CONFIG_USAGE` | `0xFF13` / `0x0001` | the configuration collection |
 | `REPORT_ID` / `REPORT_SIZE` | `0` / `64` | feature report framing |
 | `CHUNK_SIZE` / `CHUNK_COUNT` | `64` / `9` | 576 bytes in 9 chunks |
@@ -351,7 +352,7 @@ app busy flag through `onBusyChange`.
 | `src/lib/keymap/table.test.ts` | factory table, 164 non-zero bytes, trailer, Fn zeroing, bounds |
 | `src/lib/keymap/parse.test.ts` | map text, `c:` tokens, comments and malformed lines |
 | `src/lib/keymap/names.test.ts` | labels, hex fallback, token parsing |
-| `src/lib/hid/protocol.test.ts` | product ids, commands, frame padding |
+| `src/lib/hid/protocol.test.ts` | product ids, untested ids, commands, frame padding |
 | `src/lib/hid/client.test.ts` | feature send/read, timeout and errors |
 | `src/lib/hid/transfer.test.ts` | the full sequence, abort paths, busy lock, byte order, clock |
 | `src/lib/hid/outcome.test.ts` | confirmed, rejected, failed and busy, and which step wins |
@@ -378,7 +379,7 @@ app busy flag through `onBusyChange`.
 | `src/components/page-footer.test.tsx` | the build line and the repository link |
 | `src/features/profile/ProfileMenu.test.tsx` | export, confirm step, broken file |
 | `src/features/device/DevicePanel.test.tsx` | link wording, apply, last send, receiver limits |
-| `src/features/device/useDevice.test.ts` | granted-link choice, chooser, open, disconnect, receiver, no config interface |
+| `src/features/device/useDevice.test.ts` | granted-link choice, chooser, open, disconnect, receiver, no config interface, untested revision note |
 | `src/features/editor/*.test.tsx` | board, inspector, staging bar and its pending list |
 | `src/features/advanced/AdvancedDrawer.test.tsx` | each tab, close paths, busy state |
 | `src/features/screen/ClockCard.test.tsx` | clock modes, validation, status, busy state |
@@ -458,7 +459,9 @@ To add a usage or a media function, edit `USAGE_NAMES`, `USAGE_GROUPS` and `MEDI
 `src/lib/keymap/names.ts`. The picker and the labels follow.
 
 To accept another product id, add it to `PRODUCT_IDS` in `src/lib/hid/protocol.ts`. The WebHID
-filters are built from that list.
+filters are built from that list. Accepting an id only widens the chooser. It is not evidence, so
+list it in `UNTESTED_PRODUCT_IDS` and call it accepted, not supported, until `docs/02` has a dated
+run on that board.
 
 To change the board, edit `FACTORY_KEYS` and then `docs/key-index-table.md`. The geometry is baked
 into those numbers; the vendor XML is not distributed.
