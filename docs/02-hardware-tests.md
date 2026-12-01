@@ -877,3 +877,33 @@ does not bring it back. Steady beats, not a beat at send time, keep the link usa
 
 Not tested: how long the receiver tolerates silence, and whether a throttled background tab, where
 the timer runs slowly, can still miss.
+
+## 0x0C45:0x880D — a different generation (1 Dec 2026)
+
+Not Test 31: nothing was written, and the board was not here. The evidence is one connection log,
+copied from the page by the reporter in GitHub issue #8 on a new AK820 Pro at `REV_0120`.
+
+v2.17.0 added `0x880D` to the accepted ids. The log from that build, verbatim:
+
+```
+08:50:58.545  interfaces returned: 4
+08:50:58.545    [0] 0xFF70/0x0071
+08:50:58.545    [1] 0xFF68/0x0061
+08:50:58.545    [2] 0xFF67/0x0061
+08:50:58.545    [3] 0x000C/0x0001
+08:50:58.549  selected AK820 0C45:880D
+08:50:58.549  device opened
+08:50:58.549  880D is a newer revision. This page has not been tested on it. Change one key first and check what the keyboard types.
+08:50:58.549  config interface 0xFF13/0x0001 not found. Use USB mode and close the vendor app.
+```
+
+The four collections have no `0xFF13`, so the page has no mailbox on this board. It opens, and every
+panel stays disabled. Both lines after that were wrong for her board: "Use USB mode and close the
+vendor app" described a setup she already had, and "change one key first" asked for a write the page
+could not make. She reported USB with the vendor app closed. Nothing she did was wrong.
+
+**Conclusion.** `0x880D` is a later generation with its own command set, not another id for this
+one. `2.17.1` takes it out of the accepted ids, so the chooser does not offer a keyboard the page
+cannot change. The finding stays here and in `docs/01` section 1 as the starting point if anyone
+later wants to drive that generation. AJAZZ's browser driver at <https://ajazz.driveall.cn> has an
+entry for the id; whether it works on this board is not confirmed.

@@ -458,7 +458,10 @@ To add a usage or a media function, edit `USAGE_NAMES`, `USAGE_GROUPS` and `MEDI
 `src/lib/keymap/names.ts`. The picker and the labels follow.
 
 To accept another product id, add it to `PRODUCT_IDS` in `src/lib/hid/protocol.ts`. The WebHID
-filters are built from that list.
+filters are built from that list. Check the collection set first: a board without `0xFF13/0x0001`
+has no mailbox for this transport, and a wider filter only puts it in the chooser. `0x880D` is the
+example. It was listed in `2.17.0` on the strength of a Device Manager line, and the first
+connection log showed four collections and no `0xFF13` (`docs/01` section 1, `docs/02`).
 
 To change the board, edit `FACTORY_KEYS` and then `docs/key-index-table.md`. The geometry is baked
 into those numbers; the vendor XML is not distributed.

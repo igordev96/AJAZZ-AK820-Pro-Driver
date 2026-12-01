@@ -175,8 +175,9 @@ and never committed.
 | Symptom | Cause and fix |
 |---|---|
 | No device in the chooser | vendor app still running, Bluetooth mode, or a browser without WebHID |
+| An AK820 Pro that the chooser never lists | it may be the `0x880D` revision, a later generation whose command set this page does not speak. AJAZZ's browser driver at <https://ajazz.driveall.cn> has an entry for that id; the page here does not |
 | “WebHID is not available in this browser” | Firefox, Safari or a mobile browser; use desktop Chrome, Edge or Opera |
-| “The configuration interface was not found” | neither the wired interface nor the receiver was exposed: USB mode, vendor app holding the device, or another AK820 variant |
+| "The configuration interface was not found" | no `0xFF13` interface and no receiver were exposed: Bluetooth mode, the vendor app holding the device, or the `0x880D` revision (the row above) |
 | The screen card is disabled and tagged **USB only** | expected over the 2.4 GHz receiver, which has no screen channel; use the cable |
 | Alt+F4 and Alt+Tab are disabled on the dongle | expected: the receiver does not apply those two blocks, and the vendor app does no better |
 | `device.open()` fails | the interface is already open elsewhere, or permission was denied |

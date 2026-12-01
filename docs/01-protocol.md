@@ -30,6 +30,29 @@ the normal keys keep working through their own collections.
 Requirements: Chromium **desktop** (Chrome, Edge, Opera) on Windows/macOS/Linux, page served
 over HTTPS or `http://localhost`. Bluetooth mode does not expose the config collection.
 
+### The newer revision, `0x0C45:0x880D`
+
+A board reported in GitHub issue #8 answers to `0C45:880D`, and it does not expose the collection
+above. The page's own connection log on 1 Dec 2026 returned four interfaces:
+
+```
+[0] 0xFF70/0x0071
+[1] 0xFF68/0x0061
+[2] 0xFF67/0x0061
+[3] 0x000C/0x0001
+```
+
+There is no `0xFF13`, so the mailbox in section 3 has nowhere to go, and no command can reach that
+board. `0xFF70` appears in no vendor code read so far, and what it carries is unknown.
+
+The only vendor software that names the id is the browser driver at <https://ajazz.driveall.cn>.
+Its bundle takes vendor `0x0C45` and product `0x880D`, calls the board `AK820` and draws a 128 x 128
+screen. It frames its own commands as `AA ...` on output reports and reads `55` replies, which is a
+different channel and a different command set from the feature-report mailbox here.
+
+Everything in this subsection is one board's report plus one vendor bundle, not a capture. No byte
+of the newer format is decoded, and the page does not list the id.
+
 ---
 
 ## 2. Report framing

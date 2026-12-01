@@ -172,6 +172,10 @@ WebHID won because it is the only option with zero install and a stable API for 
   character width, so a wide cap got an animation for a legend it already held, and the clamping
   keyframe then kept that legend still while the clock ran. The next legend inherited the clock and
   appeared mid-pass. Measure the box the legend sits in.
+* **A product id is not a protocol.** `2.17.0` accepted `0x880D` because a Device Manager line
+  named it, and the first connection log from that board showed four collections and no `0xFF13`:
+  a later generation with its own command set. A filter that lists a keyboard the transport cannot
+  address is a promise the page cannot keep. Read the collection set before believing an id.
 
 ## 5. Open threads
 
@@ -186,5 +190,9 @@ WebHID won because it is the only option with zero install and a stable API for 
   plus microphone or window-audio capture, the opposite of a zero-install configurator. Deferred
   rather than rejected: a beta is possible if the protocol turns out to be a small level value. What
   would settle it is one capture with that tab open and an effect running. GitHub issue #4.
+* `0x880D` is a later generation, not another id for this one. It exposes `0xFF70/0x0071`,
+  `0xFF68/0x0061`, `0xFF67/0x0061` and `0x000C/0x0001`, and no `0xFF13`, so nothing here can address
+  it (`docs/02`, 1 Dec 2026). AJAZZ's browser driver at <https://ajazz.driveall.cn> speaks it with
+  `AA`-framed output reports. A port is a second transport, not a new row in `PRODUCT_IDS`.
 * The driver is a Vite and React app in `src/`. Vendor artwork, layout XML and the installer stay
   private and are not distributed.
