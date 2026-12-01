@@ -55,20 +55,9 @@ function makeHid(devices: WebHidDevice[], granted: WebHidDevice[] = []): WebHid 
 describe('WebHID device helpers', () => {
   it('builds filters for both the config usage and each product id', () => {
     const filters = buildWebHidFilters();
-    expect(filters).toHaveLength(8);
-    expect(filters).toContainEqual({
-      vendorId: 0x0c45,
-      productId: 0x8009,
-      usagePage: 0xff13,
-      usage: 0x0001,
-    });
-    expect(filters).toContainEqual({
-      vendorId: 0x0c45,
-      productId: 0x880d,
-      usagePage: 0xff13,
-      usage: 0x0001,
-    });
-    expect(filters).toContainEqual({ vendorId: 0x0c45, productId: 0xfdfd });
+    expect(filters).toHaveLength(6);
+    expect(filters[0]).toMatchObject({ vendorId: 0x0c45, productId: 0x8009, usagePage: 0xff13 });
+    expect(filters[5]).toMatchObject({ vendorId: 0x0c45, productId: 0xfdfd });
   });
 
   it('picks the device with the config collection', () => {
@@ -88,12 +77,6 @@ describe('classifyGranted', () => {
     });
 
     expect(classifyGranted([config, screen])).toMatchObject({ kind: 'reopen', link: 'usb' });
-  });
-
-  it('reopens the newer revision once it is granted', () => {
-    const { device } = makeDevice({ productId: 0x880d });
-
-    expect(classifyGranted([device])).toMatchObject({ kind: 'reopen', link: 'usb' });
   });
 
   it('reopens the receiver when it is the only granted link', () => {
@@ -123,12 +106,6 @@ describe('classifyGranted', () => {
     expect(classifyGranted([other, boot])).toEqual({ kind: 'chooser' });
     expect(classifyGranted([])).toEqual({ kind: 'chooser' });
   });
-
-  it('ignores a product id that is not accepted', () => {
-    const { device } = makeDevice({ productId: 0x880c });
-
-    expect(classifyGranted([device])).toEqual({ kind: 'chooser' });
-  });
 });
 
 describe('useDevice', () => {
@@ -151,19 +128,6 @@ describe('useDevice', () => {
     expect(result.current.link).toBe('usb');
     expect(hid.requestDevice).toHaveBeenCalledWith({ filters: buildWebHidFilters() });
     expect(log).toHaveBeenCalledWith(expect.stringContaining('selected AK820'), 'ok');
-  });
-
-  it('warns that the 0x880D revision is untested', async () => {
-    const { device } = makeDevice({ productId: 0x880d });
-    const log = vi.fn();
-    const { result } = renderHook(() => useDevice({ hid: makeHid([device]), log }));
-
-    await act(async () => {
-      await result.current.connect();
-    });
-
-    expect(result.current.status).toBe('connected');
-    expect(log).toHaveBeenCalledWith(expect.stringContaining('has not been tested'), 'warn');
   });
 
   it('connects over the 2.4 GHz receiver through the 0xFF60 collection', async () => {

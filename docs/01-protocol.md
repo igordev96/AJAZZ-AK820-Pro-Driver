@@ -14,16 +14,12 @@ there maps each file to the fact it proves.
 | Item | Value |
 |---|---|
 | VID | `0x0C45` (Sonix) |
-| PIDs accepted by the page | `0x8009` (tested), `0x800A`, `0x880D` (untested), `0xFDFD` |
+| PIDs accepted by the page | `0x8009` (tested), `0x800A`, `0xFDFD` |
 | Config collection | usage page **`0xFF13`**, usage **`0x0001`** |
 | Report | **feature**, 65 bytes on the wire (report id `0` + 64 data bytes) |
 | Screen collection | usage page **`0xFF68`**, usage **`0x0061`** |
 | Screen report | **output**, 4097 bytes on the wire (report id `0` + 4096 data bytes) |
 | Input reports | not used for configuration |
-
-`0x880D` is the newer AK820 Pro revision from issue #8. The page accepts the id, so the chooser
-lists it, and the connection log says the revision is untested. No `0x880D` board has been run
-here, so the key geometry and the screen channel are unconfirmed on it.
 
 The board exposes several HID collections (keyboard `0x0001/0x0006`, consumer, vendor
 `0xFFFF`, `0xFF13`, `0xFF68`). Chrome blocks the keyboard/consumer ones for WebHID. The page needs

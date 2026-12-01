@@ -1,15 +1,7 @@
 import { TABLE_SIZE } from '@/lib/keymap';
 
 export const VENDOR_ID = 0x0c45;
-/** Wired board ids and the 2.4 GHz receiver. 0x880d is a newer revision, accepted but untested. */
-export const PRODUCT_IDS = [0x8009, 0x800a, 0x880d, 0xfdfd] as const;
-/** Accepted ids with no dated run here. The connect log warns on these. */
-export const UNTESTED_PRODUCT_IDS = [0x880d] as const;
-
-export function isUntestedProduct(productId: number): boolean {
-  return (UNTESTED_PRODUCT_IDS as readonly number[]).includes(productId);
-}
-
+export const PRODUCT_IDS = [0x8009, 0x800a, 0xfdfd] as const;
 export const CONFIG_USAGE_PAGE = 0xff13;
 export const CONFIG_USAGE = 0x0001;
 

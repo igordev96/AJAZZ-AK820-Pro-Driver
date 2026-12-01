@@ -4,7 +4,6 @@ import {
   findScreenCollection,
   flattenCollections,
 } from '@/lib/hid/collections';
-import { isUntestedProduct } from '@/lib/hid/protocol';
 import {
   findWirelessCollection,
   findWirelessInterface,
@@ -215,12 +214,6 @@ export function useDevice({ hid, log }: { hid?: WebHid; log?: LogFn } = {}) {
           'ok',
         );
         log?.('device opened', 'ok');
-        if (isUntestedProduct(device.productId)) {
-          log?.(
-            `${hex(device.productId)} is a newer revision. This page has not been tested on it. Change one key first and check what the keyboard types.`,
-            'warn',
-          );
-        }
         if (link === 'wireless') {
           log?.(
             `2.4 GHz link: output reports of ${wirelessCollection ? wirelessOutputBytes(wirelessCollection) : 0} bytes. Key changes go out unconfirmed and this link has no screen channel.`,

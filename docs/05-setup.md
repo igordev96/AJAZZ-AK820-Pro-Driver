@@ -175,9 +175,8 @@ and never committed.
 | Symptom | Cause and fix |
 |---|---|
 | No device in the chooser | vendor app still running, Bluetooth mode, or a browser without WebHID |
-| The keyboard is not in the chooser although it is an AK820 Pro | its PID is not in the accepted list; open an issue with the VID and PID from Device Manager |
 | “WebHID is not available in this browser” | Firefox, Safari or a mobile browser; use desktop Chrome, Edge or Opera |
-| “The configuration interface was not found” | neither the wired interface nor the receiver was exposed: USB mode, vendor app holding the device, or a revision whose id the page does not accept |
+| “The configuration interface was not found” | neither the wired interface nor the receiver was exposed: USB mode, vendor app holding the device, or another AK820 variant |
 | The screen card is disabled and tagged **USB only** | expected over the 2.4 GHz receiver, which has no screen channel; use the cable |
 | Alt+F4 and Alt+Tab are disabled on the dongle | expected: the receiver does not apply those two blocks, and the vendor app does no better |
 | `device.open()` fails | the interface is already open elsewhere, or permission was denied |
@@ -204,7 +203,7 @@ the same time as this app.
 `tools/hidwatch.cs` enumerates every HID collection and prints input reports with timestamps;
 `tools/hidcaps.cs` prints capabilities only. They are plain C# compiled with the .NET Framework
 compiler (`csc.exe`) and need no installation. They are useful for checking what the firmware emits
-for a key, but they are not needed to use or test the app. Both match the ids in `PRODUCT_IDS`.
+for a key, but they are not needed to use or test the app.
 
 ## 8. The v1 app
 

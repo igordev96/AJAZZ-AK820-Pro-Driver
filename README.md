@@ -81,11 +81,9 @@ checks of the same day.
 
 ## Supported devices
 
-VID `0C45` with PID `8009` (tested), `800A`, `880D` or `FDFD`. Only the `8009` board has been used
-on hardware, and it is the ANSI US model with 81 keys. `880D` is a newer revision reported in
-[#8](https://github.com/igordev96/AJAZZ-AK820-Pro-Driver/issues/8); the page accepts it, but no
-`880D` board has been tested here, and the connection log says so. Other layouts and variants may
-share the protocol, but they have not been tried.
+VID `0C45` with PID `8009` (tested), `800A` or `FDFD`. Only the `8009` board has been used on
+hardware, and it is the ANSI US model with 81 keys. Other layouts and variants may share the
+protocol, but they have not been tried.
 
 `FDFD` is the 2.4 GHz receiver. It has no feature reports, so the wired path cannot reach it; the
 page talks to it over `0xFF60/0x0061` with output reports instead, and sends the light, the clock,
