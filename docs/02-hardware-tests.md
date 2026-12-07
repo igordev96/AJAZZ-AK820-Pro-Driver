@@ -907,3 +907,27 @@ one. `2.17.1` takes it out of the accepted ids, so the chooser does not offer a 
 cannot change. The finding stays here and in `docs/01` section 1 as the starting point if anyone
 later wants to drive that generation. AJAZZ's browser driver at <https://ajazz.driveall.cn> has an
 entry for the id; whether it works on this board is not confirmed.
+
+## 0x0C45:0x800A — the same gap (4 Dec 2026)
+
+Not Test 31 either: nothing was written. GitHub issue #10 reported a board at `0C45:800A`, and this
+is its connection log, verbatim:
+
+```
+11:08:00.193  interfaces returned: 3
+11:08:00.193    [0] 0xFF67/0x0061
+11:08:00.193    [1] 0xFF68/0x0061
+11:08:00.193    [2] 0x000C/0x0001 0xFFFF/0x0001
+11:08:00.198  selected AK820 0C45:800A
+11:08:00.198  device opened
+11:08:00.198  config interface 0xFF13/0x0001 not found. Use USB mode and close the vendor app.
+```
+
+Three collections, no `0xFF13`, and the same dead end: the board opened, the page had no mailbox on
+it, and the same sentence blamed a setup that was fine. `0x800A` was in `PRODUCT_IDS` on the same
+guess as `0x880D`, and both guesses were wrong in the same way. An id says which product the board
+reports, and nothing about how it is driven; the collection list says that.
+
+**Conclusion.** `2.17.2` drops `0x800A` too, so `PRODUCT_IDS` holds only `0x8009` and the `FDFD`
+receiver, the two devices that have been used here. The README no longer says other variants may
+share the protocol.

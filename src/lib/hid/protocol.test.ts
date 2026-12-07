@@ -8,7 +8,14 @@ describe('protocol constants', () => {
   });
 
   it('keeps the supported device ids', () => {
-    expect(PRODUCT_IDS).toEqual([0x8009, 0x800a, 0xfdfd]);
+    expect(PRODUCT_IDS).toEqual([0x8009, 0xfdfd]);
+  });
+
+  // Their logs show no 0xFF13 collection, so listing them only offers a
+  // keyboard the page cannot change. docs/02 has the two reports.
+  it('leaves out the revisions the transport cannot address', () => {
+    expect(PRODUCT_IDS as readonly number[]).not.toContain(0x800a);
+    expect(PRODUCT_IDS as readonly number[]).not.toContain(0x880d);
   });
 
   it('keeps the command bytes', () => {

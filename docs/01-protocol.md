@@ -14,7 +14,7 @@ there maps each file to the fact it proves.
 | Item | Value |
 |---|---|
 | VID | `0x0C45` (Sonix) |
-| PIDs accepted by the page | `0x8009` (tested), `0x800A`, `0xFDFD` |
+| PIDs accepted by the page | `0x8009` (tested), `0xFDFD` |
 | Config collection | usage page **`0xFF13`**, usage **`0x0001`** |
 | Report | **feature**, 65 bytes on the wire (report id `0` + 64 data bytes) |
 | Screen collection | usage page **`0xFF68`**, usage **`0x0061`** |
@@ -30,28 +30,34 @@ the normal keys keep working through their own collections.
 Requirements: Chromium **desktop** (Chrome, Edge, Opera) on Windows/macOS/Linux, page served
 over HTTPS or `http://localhost`. Bluetooth mode does not expose the config collection.
 
-### The newer revision, `0x0C45:0x880D`
+### Revisions the page cannot drive: `0x800A` and `0x880D`
 
-A board reported in GitHub issue #8 answers to `0C45:880D`, and it does not expose the collection
-above. The page's own connection log on 1 Dec 2026 returned four interfaces:
+Two AK820 Pro revisions report ids other than `0x8009`, and neither exposes the collection above.
+These are the page's own connection logs, copied from the reporters:
 
 ```
+0C45:880D  (GitHub issue #8, 1 Dec 2026)
 [0] 0xFF70/0x0071
 [1] 0xFF68/0x0061
 [2] 0xFF67/0x0061
 [3] 0x000C/0x0001
+
+0C45:800A  (GitHub issue #10, 4 Dec 2026)
+[0] 0xFF67/0x0061
+[1] 0xFF68/0x0061
+[2] 0x000C/0x0001  0xFFFF/0x0001
 ```
 
-There is no `0xFF13`, so the mailbox in section 3 has nowhere to go, and no command can reach that
-board. `0xFF70` appears in no vendor code read so far, and what it carries is unknown.
+Neither board has `0xFF13`, so the mailbox in section 3 has nowhere to go and no command can reach
+them. `0xFF70` appears in no vendor code read so far, and what it carries is unknown.
 
-The only vendor software that names the id is the browser driver at <https://ajazz.driveall.cn>.
-Its bundle takes vendor `0x0C45` and product `0x880D`, calls the board `AK820` and draws a 128 x 128
-screen. It frames its own commands as `AA ...` on output reports and reads `55` replies, which is a
-different channel and a different command set from the feature-report mailbox here.
+The only vendor software that names either id is the browser driver at <https://ajazz.driveall.cn>.
+Its entry is for `0x880D`: vendor `0x0C45`, product `0x880D`, a board called `AK820` with a 128 x 128
+screen. It frames its own commands as `AA ...` on output reports and reads `55` replies, a different
+channel and command set from the feature-report mailbox here.
 
-Everything in this subsection is one board's report plus one vendor bundle, not a capture. No byte
-of the newer format is decoded, and the page does not list the id.
+Everything in this subsection is two boards' reports plus one vendor bundle, not a capture. No byte
+of the newer format is decoded, and the page lists neither id.
 
 ---
 

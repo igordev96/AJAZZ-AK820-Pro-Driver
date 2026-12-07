@@ -105,7 +105,7 @@ connection banner uses the neutral tone rather than the error one.
 | Constant | Value | Meaning |
 |---|---|---|
 | `VENDOR_ID` | `0x0C45` | AJAZZ vendor id |
-| `PRODUCT_IDS` | `0x8009`, `0x800A`, `0xFDFD` | accepted product ids |
+| `PRODUCT_IDS` | `0x8009`, `0xFDFD` | accepted product ids |
 | `CONFIG_USAGE_PAGE` / `CONFIG_USAGE` | `0xFF13` / `0x0001` | the configuration collection |
 | `REPORT_ID` / `REPORT_SIZE` | `0` / `64` | feature report framing |
 | `CHUNK_SIZE` / `CHUNK_COUNT` | `64` / `9` | 576 bytes in 9 chunks |
@@ -459,9 +459,9 @@ To add a usage or a media function, edit `USAGE_NAMES`, `USAGE_GROUPS` and `MEDI
 
 To accept another product id, add it to `PRODUCT_IDS` in `src/lib/hid/protocol.ts`. The WebHID
 filters are built from that list. Check the collection set first: a board without `0xFF13/0x0001`
-has no mailbox for this transport, and a wider filter only puts it in the chooser. `0x880D` is the
-example. It was listed in `2.17.0` on the strength of a Device Manager line, and the first
-connection log showed four collections and no `0xFF13` (`docs/01` section 1, `docs/02`).
+has no mailbox for this transport, and a wider filter only puts it in the chooser. `0x800A` and
+`0x880D` are the examples. Both were listed on the strength of a Device Manager line, and the first
+connection log from each showed no `0xFF13` (`docs/01` section 1, `docs/02`).
 
 To change the board, edit `FACTORY_KEYS` and then `docs/key-index-table.md`. The geometry is baked
 into those numbers; the vendor XML is not distributed.

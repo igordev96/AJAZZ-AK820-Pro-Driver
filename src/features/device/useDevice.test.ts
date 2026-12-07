@@ -55,9 +55,9 @@ function makeHid(devices: WebHidDevice[], granted: WebHidDevice[] = []): WebHid 
 describe('WebHID device helpers', () => {
   it('builds filters for both the config usage and each product id', () => {
     const filters = buildWebHidFilters();
-    expect(filters).toHaveLength(6);
+    expect(filters).toHaveLength(4);
     expect(filters[0]).toMatchObject({ vendorId: 0x0c45, productId: 0x8009, usagePage: 0xff13 });
-    expect(filters[5]).toMatchObject({ vendorId: 0x0c45, productId: 0xfdfd });
+    expect(filters[3]).toMatchObject({ vendorId: 0x0c45, productId: 0xfdfd });
   });
 
   it('picks the device with the config collection', () => {

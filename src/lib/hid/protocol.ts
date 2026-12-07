@@ -1,7 +1,12 @@
 import { TABLE_SIZE } from '@/lib/keymap';
 
 export const VENDOR_ID = 0x0c45;
-export const PRODUCT_IDS = [0x8009, 0x800a, 0xfdfd] as const;
+/**
+ * Wired board ids and the 2.4 GHz receiver. Other AK820 Pro revisions answer to
+ * 0x800a and 0x880d, and their connection logs show no 0xFF13 collection, so
+ * the page cannot address them and the chooser does not list them. See docs/02.
+ */
+export const PRODUCT_IDS = [0x8009, 0xfdfd] as const;
 export const CONFIG_USAGE_PAGE = 0xff13;
 export const CONFIG_USAGE = 0x0001;
 

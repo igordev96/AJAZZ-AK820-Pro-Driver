@@ -81,9 +81,10 @@ checks of the same day.
 
 ## Supported devices
 
-VID `0C45` with PID `8009` (tested), `800A` or `FDFD`. Only the `8009` board has been used on
-hardware, and it is the ANSI US model with 81 keys. Other layouts and variants may share the
-protocol, but they have not been tried.
+VID `0C45` with PID `8009` (tested) or `FDFD`. Only the `8009` board has been used on hardware, and
+it is the ANSI US model with 81 keys. Revisions that report `0x800A` or `0x880D` work in a different
+way, so the page does not list them; [docs/01-protocol.md](docs/01-protocol.md) section 1 has the
+connection logs.
 
 `FDFD` is the 2.4 GHz receiver. It has no feature reports, so the wired path cannot reach it; the
 page talks to it over `0xFF60/0x0061` with output reports instead, and sends the light, the clock,
